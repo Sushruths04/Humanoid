@@ -35,9 +35,12 @@ log_step "Starting Vision VLA G1 training: $TASK ($NUM_ENVS envs, $MAX_ITERS ite
 } | md_log "30-vision-vla" "STEP 30 Vision VLA smoke test"
 
 # Run training inside container
-# We use the rendering-optimized kit file
+# We force EGL and Vulkan to use NVIDIA drivers
 set +e
-docker exec -e PYTHONPATH="/workspace/my-humanoid-project:/workspace/isaaclab/source" \
+docker exec \
+  -e PYTHONPATH="/workspace/my-humanoid-project:/workspace/isaaclab/source" \
+  -e __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
+  -e VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json \
   isaac-lab-base /workspace/isaaclab/isaaclab.sh -p /workspace/my-humanoid-project/custom_train.py \
   --task "$TASK" \
   --headless \
