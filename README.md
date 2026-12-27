@@ -1,43 +1,39 @@
-<p align="center"><img src="docs/banner.svg" alt="Humanoid Thesis Workspace" width="100%"></p>
+<img src="docs/media/header.webp" width="100%" alt="Humanoid. A simulated Unitree G1, from walking to a wakeboard experiment.">
 
-<p align="center"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Isaac%20Lab-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="Isaac Lab"> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"></p>
+**The same robot body, four lessons:** walk, follow a command, reach a marker, stay upright on rough ground. All of it in simulation, with thousands of robots practising at once.
 
-<p align="center">
-<img src="docs/media/Humanoid.webp" width="90%" alt="Simulation rollouts: experiments, not finished skills" title="Simulation rollouts: experiments, not finished skills">
-<br><sub>Simulation rollouts: experiments, not finished skills</sub></p>
+[Full results](FINAL_RESULTS.md) · [Start here](START_HERE.md) · [What comes next](FUTURE_WORK.md)
 
-## At a glance
+## How it works
 
-```mermaid
-flowchart LR
-n0["Language instruction"] --> n2["Policy"]
-n1["Robot camera"] --> n2
-n2 --> n3["Unitree G1 joints"] --> n4["Isaac Lab simulation"]
-n4 -->|reward| n5["PPO training"] --> n2
-classDef s fill:#eef2ff,stroke:#6366f1,stroke-width:2px,color:#111827
-class n0,n1,n2,n3,n4,n5 s
-```
+<img src="docs/media/how-it-works.webp" width="100%" alt="1. Instruct: A command says where the robot should go. 2. Act: A learned policy moves the joints of the G1. 3. Practise: 8,192 copies train at the same time. 4. Harden: Rough ground and changing weights make it steadier.">
 
-**Language- and vision-conditioned tasks for the Unitree G1 humanoid in Isaac Lab.**
+## Results
 
-## Main entry points
-
-| File | What |
+| Lesson | Outcome |
 |---|---|
-| `my-humanoid-project/custom_train.py` | training |
-| `my-humanoid-project/my_humanoid_project/tasks/g1_vla_vision_cfg.py` | vision task |
-| `docs/README.md` | documentation index |
+| Reach a coloured marker | Trained with 8,192 robots at once, about 114,000 steps per second |
+| Stay up on rough ground | Lasts 981 of 1,000 steps on average |
+| Fine-tune NVIDIA GR00T N1.7 | 10,000 steps completed. [Model](https://huggingface.co/mitvho09/GR00T-Humanoid) |
+| See through a camera | The training runs, but only as a short test so far |
 
-## Quick check before a long run
+The wakeboard film above is an experiment, not a finished skill. Nothing here has run on a real robot.
+
+## Check the setup
+
+This short run needs Isaac Lab and an NVIDIA GPU:
 
 ```bash
-NUM_ENVS=16 MAX_ITERS=2 TRAIN_TIMEOUT_MINUTES=20 VLA_CAMERA_HEIGHT=32 VLA_CAMERA_WIDTH=32 bash thesis/scripts/30_vision_vla.sh
+NUM_ENVS=16 MAX_ITERS=2 TRAIN_TIMEOUT_MINUTES=20 VLA_CAMERA_HEIGHT=32 VLA_CAMERA_WIDTH=32 \
+  bash thesis/scripts/30_vision_vla.sh
 ```
 
-## Guides
+## Where things are
 
-[Start here](START_HERE.md) · [Final results](FINAL_RESULTS.md) · [Future work](FUTURE_WORK.md) · [Remote workflow](REMOTE_WORKFLOW.md)
+| Path | What is there |
+|---|---|
+| [`my-humanoid-project/`](my-humanoid-project) | My tasks and training code |
+| [`thesis/scripts/`](thesis/scripts) | Every step of the pipeline |
+| `IsaacLab/`, `humanoid-gym/` | Third-party code, included for convenience |
 
----
-
-The earlier, longer notes are kept in [docs/README_original.md](docs/README_original.md).
+<sub><a href="docs/README_previous.md">Earlier version of this page</a></sub>
