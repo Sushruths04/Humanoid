@@ -1,12 +1,12 @@
-<img src="docs/media/header.webp" width="100%" alt="Humanoid. A simulated Unitree G1, from walking to a wakeboard experiment.">
+<img src="docs/media/header.webp" width="100%" alt="Humanoid. Walking policies for a simulated Unitree G1.">
 
-**The same robot body, four lessons:** walk, follow a command, reach a marker, stay upright on rough ground. All of it in simulation, with thousands of robots practising at once.
+This project trains a simulated Unitree G1 humanoid to walk, follow a command, reach a marker and stay upright on rough ground. Thousands of robots practise at the same time.
 
 [Full results](FINAL_RESULTS.md) · [Start here](START_HERE.md) · [What comes next](FUTURE_WORK.md)
 
 ## How it works
 
-<img src="docs/media/how-it-works.webp" width="100%" alt="1. Instruct: A command says where the robot should go. 2. Act: A learned policy moves the joints of the G1. 3. Practise: 8,192 copies train at the same time. 4. Harden: Rough ground and changing weights make it steadier.">
+<img src="docs/media/how-it-works.webp" width="100%" alt="Instruct: A command says where the robot should go. Act: A learned policy moves the joints of the G1. Practise: 8,192 copies train at the same time. Harden: Rough ground and changing weights make it steadier.">
 
 ## Results
 
